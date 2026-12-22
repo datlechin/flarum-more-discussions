@@ -39,6 +39,10 @@ php flarum cache:clear
 | Sort by | Latest | Trending and Most votes require FoF Gamification. |
 | Related discussions | Off | Only show discussions that match this discussion's title in a search. This can be slow on large forums. |
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Packagist](https://packagist.org/packages/datlechin/flarum-more-discussions)
