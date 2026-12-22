@@ -110,8 +110,6 @@ class FindsRelatedDiscussionsTest extends TestCase
             'created_at' => $date,
             'last_posted_at' => $date,
             'comment_count' => 1,
-            'first_post_id' => $id,
-            'last_post_id' => $id,
             'last_post_number' => 1,
             'is_private' => false,
             ...$extra,
