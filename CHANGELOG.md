@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-22
 
 ### Changed
 
@@ -20,4 +20,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Trending and Most votes fall back to Latest when FoF Gamification is disabled, instead of showing an error.
 - The top border used a fixed color that did not suit dark mode.
 
-[Unreleased]: https://github.com/datlechin/flarum-more-discussions/compare/v2.0.0-beta.1...HEAD
+[2.0.0]: https://github.com/datlechin/flarum-more-discussions/compare/v2.0.0-beta.1...v2.0.0
