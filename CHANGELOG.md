@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **Breaking:** Requires Flarum 2.0.
 - FoF Gamification is no longer required. Trending and Most votes are listed in the settings when it is enabled.
 - The list is shown once the last post is loaded, below the reply box.
 - Settings are relabeled: Heading, Number of discussions, Sort by and Related discussions.
@@ -21,4 +20,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Trending and Most votes fall back to Latest when FoF Gamification is disabled, instead of showing an error.
 - The top border used a fixed color that did not suit dark mode.
 
-[Unreleased]: https://github.com/datlechin/flarum-more-discussions/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/datlechin/flarum-more-discussions/compare/v2.0.0-beta.1...HEAD
