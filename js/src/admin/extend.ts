@@ -15,7 +15,6 @@ export default [
     .setting(() => ({
       setting: 'datlechin-more-discussions.discussion_limit',
       label: trans('discussion_limit_label'),
-      help: trans('discussion_limit_help'),
       type: 'number',
       min: 1,
     }))

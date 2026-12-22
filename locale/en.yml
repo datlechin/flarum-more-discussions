@@ -4,9 +4,8 @@ datlechin-more-discussions:
       block_name_label: Heading
       block_name_help: "Leave empty to use \"Latest Discussions\"."
       discussion_limit_label: Number of discussions
-      discussion_limit_help: The number of discussions to show.
       discussion_related_label: Related discussions
-      discussion_related_help: Only show discussions that match this discussion's title in a search, which can be slow on large forums.
+      discussion_related_help: Only show discussions that match this discussion's title in a search. This can be slow on large forums.
       filter_by_label: Sort by
       filter_by_help: Trending and Most votes require FoF Gamification.
 
