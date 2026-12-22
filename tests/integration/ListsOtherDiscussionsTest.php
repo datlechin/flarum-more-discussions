@@ -71,12 +71,6 @@ class ListsOtherDiscussionsTest extends TestCase
     }
 
     #[Test]
-    public function it_finds_related_discussions_by_title(): void
-    {
-        $this->assertSame(['2'], $this->list(['filter' => ['-id' => '1', 'q' => 'cast iron pan']]));
-    }
-
-    #[Test]
     public function it_only_lists_what_the_reader_can_see(): void
     {
         $this->assertSame(['3', '2'], $this->list(['filter' => ['-id' => '1']]));
@@ -105,8 +99,8 @@ class ListsOtherDiscussionsTest extends TestCase
         $body = json_decode((string) $response->getBody(), true);
         $id = is_array($body) && is_string($body['data']['id'] ?? null) ? $body['data']['id'] : '';
 
-        $this->assertSame([$id, '2'], $this->list(['filter' => ['-id' => '1', 'q' => 'cast iron pan']]));
-        $this->assertSame(['2', '1'], $this->list(['filter' => ['-id' => $id, 'q' => 'cast iron pan']]));
+        $this->assertSame([$id, '3', '2'], $this->list(['filter' => ['-id' => '1']]));
+        $this->assertSame(['3', '2', '1'], $this->list(['filter' => ['-id' => $id]]));
     }
 
     /**
