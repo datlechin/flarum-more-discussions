@@ -15,18 +15,18 @@ use Flarum\Extend;
 
 return [
     (new Extend\Frontend('forum'))
-        ->js(__DIR__ . '/js/dist/forum.js')
-        ->css(__DIR__ . '/less/forum.less'),
+        ->js(__DIR__.'/js/dist/forum.js')
+        ->css(__DIR__.'/less/forum.less'),
 
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
 
     (new Extend\Settings())
-        ->serializeToForum('datlechin-more-discussions.blockName', 'datlechin-more-discussions.block_name', 'strval')
-        ->serializeToForum('datlechin-more-discussions.discussionLimit', 'datlechin-more-discussions.discussion_limit', 'intval')
-        ->serializeToForum('datlechin-more-discussions.filterBy', 'datlechin-more-discussions.filter_by', 'strval')
-        ->serializeToForum('datlechin-more-discussions.isRelated', 'datlechin-more-discussions.is_related', 'boolval', false),
-
+        ->default('datlechin-more-discussions.discussion_limit', 5)
+        ->serializeToForum('datlechin-more-discussions.blockName', 'datlechin-more-discussions.block_name', fn (mixed $value): string => is_string($value) ? $value : '')
+        ->serializeToForum('datlechin-more-discussions.discussionLimit', 'datlechin-more-discussions.discussion_limit', fn (mixed $value): int => is_numeric($value) && $value > 0 ? (int) $value : 5)
+        ->serializeToForum('datlechin-more-discussions.filterBy', 'datlechin-more-discussions.filter_by', fn (mixed $value): string => is_string($value) ? $value : '')
+        ->serializeToForum('datlechin-more-discussions.isRelated', 'datlechin-more-discussions.is_related', fn (mixed $value): bool => (bool) $value),
 ];
