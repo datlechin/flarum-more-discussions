@@ -17,6 +17,7 @@ export default [
       label: trans('discussion_limit_label'),
       type: 'number',
       min: 1,
+      max: 50,
     }))
     .setting(() => ({
       setting: 'datlechin-more-discussions.filter_by',

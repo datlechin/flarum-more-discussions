@@ -35,7 +35,7 @@ php flarum cache:clear
 | Setting | Default | Description |
 | --- | --- | --- |
 | Heading | Latest Discussions | The heading above the list. HTML is allowed. |
-| Number of discussions | 5 | How many discussions to show. |
+| Number of discussions | 5 | How many discussions to show, up to 50. |
 | Sort by | Latest | Trending and Most votes require FoF Gamification. |
 | Related discussions | Off | Only show discussions that match this discussion's title in a search. This can be slow on large forums. |
 
