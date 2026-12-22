@@ -1,68 +1,86 @@
 import app from 'flarum/forum/app';
-import Component, { ComponentAttrs } from 'flarum/common/Component';
-import DiscussionListItem from 'flarum/forum/components/DiscussionListItem';
+import Component, { type ComponentAttrs } from 'flarum/common/Component';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
+import DiscussionListItem from 'flarum/forum/components/DiscussionListItem';
+import type Discussion from 'flarum/common/models/Discussion';
 import type Mithril from 'mithril';
-import Model from 'flarum/common/Model';
 
-export default class MoreDiscussions<CustomAttrs> extends Component {
-  loading: boolean = false;
-  discussions: Array<Model> = [];
-  limit: number = 0;
-  blockName: string = '';
-  filterBy: string = '';
-  isRelated: boolean = false;
+export interface MoreDiscussionsAttrs extends ComponentAttrs {
+  discussion: Discussion;
+}
 
-  oninit(vnode: Mithril.Vnode<CustomAttrs, this>) {
+const GAMIFICATION_SORTS = ['-hotness', '-votes'];
+
+// DiscussionListItem shows the first post or the reply count for these sort names.
+const LIST_SORTS: Record<string, string> = {
+  '-commentCount': 'top',
+  '-createdAt': 'newest',
+  createdAt: 'oldest',
+};
+
+export default class MoreDiscussions extends Component<MoreDiscussionsAttrs> {
+  loading = true;
+  discussions: Discussion[] = [];
+
+  oninit(vnode: Mithril.Vnode<MoreDiscussionsAttrs, this>) {
     super.oninit(vnode);
-
-    this.loading = true;
-    this.discussions = [];
-    this.limit = app.forum.attribute('datlechin-more-discussions.discussionLimit') || 5;
-    this.filterBy = app.forum.attribute('datlechin-more-discussions.filterBy');
-    this.blockName =
-      app.forum.attribute('datlechin-more-discussions.blockName') ||
-      String(app.translator.trans('datlechin-more-discussions.forum.block_default_name'));
-    this.isRelated = app.forum.attribute('datlechin-more-discussions.isRelated');
 
     this.load();
   }
 
-  view(vnode: Mithril.Vnode<CustomAttrs, this>) {
-    const discussions = this.discussions;
+  view() {
+    if (!this.loading && this.discussions.length === 0) return null;
+
+    const name = app.forum.attribute<string>('datlechin-more-discussions.blockName');
+    const sort = this.sort();
+
     return (
-      <>
-        <div className="DiscussionList">
-          <h2 className="MoreDiscussions-title">{m.trust(this.blockName)}</h2>
-          <ul role="feed" aria-busy={this.loading} className="DiscussionList-discussions">
-            {this.loading ? (
-              <LoadingIndicator />
-            ) : (
-              discussions.map((discussion) => (
-                <li key={discussion.id()} data-id={discussion.id()} role="article" aria-setsize="-1">
-                  <DiscussionListItem discussion={discussion} params={{}} />
-                </li>
-              ))
-            )}
+      <div className="MoreDiscussions DiscussionList">
+        <h2 className="MoreDiscussions-title">
+          {name ? m.trust(name) : app.translator.trans('datlechin-more-discussions.forum.block_default_name')}
+        </h2>
+        {this.loading ? (
+          <LoadingIndicator />
+        ) : (
+          <ul className="DiscussionList-discussions">
+            {this.discussions.map((discussion) => (
+              <li key={discussion.id()} data-id={discussion.id()}>
+                <DiscussionListItem discussion={discussion} params={{ sort: sort && LIST_SORTS[sort] }} />
+              </li>
+            ))}
           </ul>
-        </div>
-      </>
+        )}
+      </div>
     );
   }
 
+  sort(): string | undefined {
+    const sort = app.forum.attribute<string>('datlechin-more-discussions.filterBy');
+
+    if (!sort || (GAMIFICATION_SORTS.includes(sort) && !('fof-gamification' in flarum.extensions))) return undefined;
+
+    return sort;
+  }
+
   load() {
+    const discussion = this.attrs.discussion;
+    const sort = this.sort();
+    const filter: Record<string, string> = { '-id': discussion.id()! };
+
+    if (app.forum.attribute<boolean>('datlechin-more-discussions.isRelated')) {
+      filter.q = discussion.title();
+    }
+
     app.store
-      .find('discussions', {
-        page: {
-          limit: this.limit,
-        },
-        sort: this.filterBy,
-        filter: {
-          q: this.isRelated ? app.current.data.discussion.title() : null,
-        },
+      .find<Discussion[]>('discussions', {
+        filter,
+        page: { limit: app.forum.attribute<number>('datlechin-more-discussions.discussionLimit') },
+        ...(sort && { sort }),
       })
-      .then((results) => {
-        this.discussions = results;
+      .then((discussions) => {
+        this.discussions = discussions;
+      })
+      .finally(() => {
         this.loading = false;
         m.redraw();
       });
