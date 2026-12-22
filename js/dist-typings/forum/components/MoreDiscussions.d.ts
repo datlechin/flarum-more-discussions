@@ -1,15 +1,14 @@
-import Component from 'flarum/common/Component';
+import Component, { type ComponentAttrs } from 'flarum/common/Component';
+import type Discussion from 'flarum/common/models/Discussion';
 import type Mithril from 'mithril';
-import { ValueOrArray } from '@askvortsov/rich-icu-message-formatter';
-import Model from 'flarum/common/Model';
-export default class MoreDiscussions<CustomAttrs> extends Component {
+export interface MoreDiscussionsAttrs extends ComponentAttrs {
+    discussion: Discussion;
+}
+export default class MoreDiscussions extends Component<MoreDiscussionsAttrs> {
     loading: boolean;
-    discussions: Array<Model>;
-    limit: number;
-    blockName: ValueOrArray<string>;
-    filterBy: string;
-    isRelated: boolean;
-    oninit(vnode: Mithril.Vnode<CustomAttrs, this>): void;
-    view(vnode: Mithril.Vnode<CustomAttrs, this>): JSX.Element;
+    discussions: Discussion[];
+    oninit(vnode: Mithril.Vnode<MoreDiscussionsAttrs, this>): void;
+    view(): JSX.Element | null;
+    sort(): string | undefined;
     load(): void;
 }
